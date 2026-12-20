@@ -278,9 +278,16 @@ body.lb-open{overflow:hidden}
 /* Grants */
 .grants{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
 @media(max-width:560px){.grants{grid-template-columns:1fr}}
-.grant{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:transform .3s ease,box-shadow .3s ease}
-.grant h3{font-size:1.05rem;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
-.grant p{color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+.grant{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:12px;min-width:0;transition:transform .3s ease,box-shadow .3s ease}
+.grant h3{font-size:1.05rem;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.grant-agency{color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+.grant-meta{display:grid;gap:9px;border-top:1px solid var(--line);padding-top:13px;margin-top:2px}
+.grant-meta div{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;font-size:.86rem}
+.grant-meta span{color:var(--muted);flex:0 0 auto}
+.grant-meta strong{color:var(--ink);text-align:right;overflow-wrap:anywhere}
+.grant-status{display:inline-block;width:fit-content;padding:5px 12px;border-radius:20px;font-size:.75rem;font-weight:700;letter-spacing:.02em}
+.grant-status.completed{background:#e6f6ec;color:#1a7f43}
+.grant-status.ongoing{background:#fff3dc;color:#93600b}
 @media(hover:hover){.grant:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(11,110,153,.1)}}
 
 /* Respect reduced-motion preferences for all new effects */
@@ -496,14 +503,80 @@ const gallery = [
 ];
 
 /* =====================================================================
-   GRANTS  —  ADD NEW GRANTS HERE
-   ---------------------------------------------------------------------
-   Add one entry per grant / funded project (copy an existing line and change it):
-        { title: "Grant or project title", description: "One or two sentences on the purpose and scope." },
-   Only the title and description are shown. Cards appear in the order listed.
+   GRANTS — funded research projects
+   Project information supplied for the MAITRI Lab website.
    ===================================================================== */
 const grants = [
-  // { title: "Grant / Project Title 1", description: "A short description explaining the purpose and scope of the funded research project." },
+  {
+    title: "Supporting collegiate youth and teachers by integrating meaningful analytic data with massive open online courses",
+    agency: "HGInfra Engineering Ltd.",
+    amount: "Rs. 19,91,000/-",
+    role: "PI",
+    status: "Completed"
+  },
+  {
+    title: "Study and analysis of psychological impact on various age groups for misinformation spread and develop guidelines for spreading truthful information during COVID-19",
+    agency: "IIIT Kota",
+    amount: "Rs. 4,85,939/-",
+    role: "Co-PI",
+    status: "Completed"
+  },
+  {
+    title: "Development of MOOC course on Artificial Intelligence",
+    agency: "YNSPEED-BADEN Network, Serbia, Europe",
+    amount: "Not specified",
+    role: "Co-PI",
+    status: "Completed"
+  },
+  {
+    title: "Air pollution control by removal and decomposition of toxic gases, particulate matter, and hazardous organic compound using nano structured materials",
+    agency: "Rajasthan State Pollution Control Board (RSPCB)",
+    amount: "Rs. 14,35,500/-",
+    role: "PI",
+    status: "Completed"
+  },
+  {
+    title: "Cross-lingual knowledge transfer for social media analysis in less-resourced languages during COVID-19",
+    agency: "Department of Science & Technology (International Bilateral Co-operation Division)",
+    amount: "Rs. 16,64,640/-",
+    role: "Co-PI",
+    status: "Ongoing"
+  },
+  {
+    title: "Identifying and Quantifying Interventions for Prevention from Silicosis",
+    agency: "Directorate of Specially Abled Persons, Government of Rajasthan",
+    amount: "Rs. 1.5 crores",
+    role: "PI",
+    status: "Completed"
+  },
+  {
+    title: "Study impact on members of self-help groups (SHGs) in Rajasthan through survey and MIS data with applications of data analytics techniques",
+    agency: "Rajasthan Grameen Ajeevika Parishad, Government of Rajasthan",
+    amount: "Rs. 15,08,736/-",
+    role: "PI",
+    status: "Completed"
+  },
+  {
+    title: "ICESat-2 based Ground photons retrieval in urban areas by using deep learning algorithm",
+    agency: "ISRO/RACS, Govt. of India",
+    amount: "Rs. 14,97,504/-",
+    role: "PI",
+    status: "Ongoing"
+  },
+  {
+    title: "Mathematical modelling for optimal control strategies against mosquito-borne infection based on fractional Calculus",
+    agency: "DST-SERB (MATRICS)",
+    amount: "Rs. 6,60,000/-",
+    role: "PI",
+    status: "Ongoing"
+  },
+  {
+    title: "Mathematical modelling to examine the effect of various verticals on the operations of Self Help Groups in Rajasthan",
+    agency: "National Rural Livelihood Mission, Govt. of India",
+    amount: "Rs. 31,34,000/-",
+    role: "PI",
+    status: "Ongoing"
+  }
 ];
 
 // Team below the PI, top to bottom. Each tier is one row; members appear in the order listed.
@@ -912,8 +985,25 @@ renderCards();renderDetail();
  const grBox=document.getElementById("grantsList");
  const items=(Array.isArray(grants)?grants:[]).filter(g=>g&&clean(g.title));
  if(!items.length)emptyNote(grBox,"Details of funded projects will be added soon.");
- else grBox.replaceChildren(...items.map(g=>{const c=el("article","grant");c.append(el("h3",null,clean(g.title)));
-  if(clean(g.description))c.append(el("p",null,clean(g.description)));return c}));
+ else grBox.replaceChildren(...items.map(g=>{
+  const c=el("article","grant");
+  c.append(el("h3",null,clean(g.title)));
+  if(clean(g.agency))c.append(el("p","grant-agency",clean(g.agency)));
+
+  const meta=el("div","grant-meta");
+  const addField=(label,value)=>{
+   const line=el("div");
+   line.append(el("span",null,label),el("strong",null,clean(value)||"Not specified"));
+   meta.append(line);
+  };
+  addField("Funding amount",g.amount);
+  addField("Role",g.role);
+  c.append(meta);
+
+  const status=clean(g.status).toLowerCase()==="completed"?"completed":"ongoing";
+  c.append(el("span","grant-status "+status,clean(g.status)));
+  return c;
+ }));
 })();
 // Mobile menu
 const hdr=document.querySelector("header"),mbtn=document.getElementById("menubtn");

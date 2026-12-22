@@ -975,8 +975,7 @@ renderCards();renderDetail();
   lb.addEventListener("touchend",e=>{if(sx==null||shown.length<2)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)showAt(cur+(dx<0?1:-1))});
  }
  const galleryHeads={
-  workshop:["Data Science AI Upskilling Workshop for Junior Statistical Officers in collaboration with the ",
-   {text:"Ministry of Statistics and Programme Implementation",url:"https://www.mospi.gov.in/"}," (MoSPI), Government of India"],
+  workshop:["Data Science AI Upskilling Workshop for Junior Statistical Officers in collaboration with the Ministry of Statistics and Programme Implementation (MoSPI), Government of India"],
   screening:["Diabetes Retinopathy screening at Jaipuria Hospital and SMS Hospital"]
  };
  const galleryHead=parts=>{const h=el("h3","ghead");

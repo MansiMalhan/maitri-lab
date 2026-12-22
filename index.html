@@ -240,6 +240,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
 .ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
 @media(max-width:1000px){.ggrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.ggrid{grid-template-columns:1fr}}
+.ghead{grid-column:1/-1;margin:14px 0 0;font-size:1.15rem;line-height:1.5;color:var(--ink)}
+.ghead a{color:var(--accent)}
 .gitem{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
 .gitem .gbtn{all:unset;box-sizing:border-box;display:block;cursor:zoom-in;aspect-ratio:3/2;overflow:hidden;background:var(--accent2)}
 .gitem img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .45s ease}
@@ -498,11 +500,12 @@ const patents=[
    Photos appear in the order listed. The grid adjusts automatically.
    ===================================================================== */
 const gallery = [
-    { image: "gallery/DSC_5693.JPG.jpeg", caption: "Organizing Team and Participants of the NSS workshop", alt: "MAITRI Lab team members with participants" },
-  { image: "gallery/DSC_5670.JPG.jpeg", caption: "Interactive Discussion During an NSS Workshop", alt: "Discussion in progress during an NSS Workshop" },
-  { image: "gallery/DSC_5774.JPG.jpeg", caption: "Hands-on Training and Technical Demonstration", alt: "Participants at a hands-on technical training demonstration" },
-  { image: "gallery/WhatsApp%20Image%202026-12-22%20at%2011.00.42.jpeg", caption: "Community Outreach and Health Screening for Retinopathy", alt: "Health screening during a community outreach activity" },
-  { image: "gallery/WhatsApp%20Image%202026-12-22%20at%2011.00.44.jpeg", caption: "Demonstration of Medical Imaging Equipment", alt: "Medical imaging equipment being demonstrated" },
+  { image: "gallery/DSC_5693.JPG.jpeg", group: "workshop", alt: "Organizing team and participants of the upskilling workshop" },
+  { image: "gallery/DSC_5670.JPG.jpeg", group: "workshop", alt: "A participant speaking during a workshop session" },
+  { image: "gallery/DSC_5774.JPG.jpeg", group: "workshop", alt: "Hands-on training session in a computer lab" },
+  { image: "gallery/WhatsApp%20Image%202026-12-22%20at%2011.00.42.jpeg", group: "screening", alt: "Eye screening at an outreach stall" },
+  { image: "gallery/WhatsApp%20Image%202026-12-22%20at%2011.00.44.jpeg", group: "screening", alt: "Retinal examination using imaging equipment" },
+  { image: "gallery/retinopathy-screening.jpeg", group: "screening", alt: "Collage of retinal screening of patients and the screening team" },
   // { image: "images/gallery/event-1.jpg", caption: "Research workshop at MNIT Jaipur", alt: "MAITRI Lab research workshop" },
   // { image: "images/gallery/event-2.jpg", caption: "", alt: "MAITRI Lab team activity" },
 ];
@@ -949,7 +952,7 @@ renderCards();renderDetail();
 
  // ---- Gallery ----
  const gBox=document.getElementById("galleryGrid");
- const photos=(Array.isArray(gallery)?gallery:[]).filter(p=>p&&clean(p.image)).map(p=>({src:clean(p.image),cap:clean(p.caption),alt:clean(p.alt)||clean(p.caption)||"MAITRI Lab gallery photo"}));
+ const photos=(Array.isArray(gallery)?gallery:[]).filter(p=>p&&clean(p.image)).map(p=>({src:clean(p.image),cap:clean(p.caption),alt:clean(p.alt)||clean(p.caption)||"MAITRI Lab gallery photo",group:clean(p.group)}));
  const lb=document.getElementById("lightbox"),lbImg=document.getElementById("lbImg"),lbCap=document.getElementById("lbCap"),
        lbPrev=document.getElementById("lbPrev"),lbNext=document.getElementById("lbNext"),lbClose=document.getElementById("lbClose");
  const canModal=lb&&typeof lb.showModal==="function";
@@ -971,10 +974,19 @@ renderCards();renderDetail();
   let sx=null;lb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
   lb.addEventListener("touchend",e=>{if(sx==null||shown.length<2)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)showAt(cur+(dx<0?1:-1))});
  }
+ const galleryHeads={
+  workshop:["Data Science AI Upskilling Workshop for Junior Statistical Officers in collaboration with the ",
+   {text:"Ministry of Statistics and Programme Implementation",url:"https://www.mospi.gov.in/"}," (MoSPI), Government of India"],
+  screening:["Diabetes Retinopathy screening at Jaipuria Hospital and SMS Hospital"]
+ };
+ const galleryHead=parts=>{const h=el("h3","ghead");
+  parts.forEach(x=>{if(typeof x==="string"){h.append(x);return}
+   const a=el("a",null,x.text);a.href=x.url;a.target="_blank";a.rel="noopener";h.append(a)});
+  return h};
  const renderGallery=()=>{
   const ok=photos.filter(p=>!p.broken);
   if(!ok.length){emptyNote(gBox,"Photographs will be added soon.");return}
-  gBox.replaceChildren(...ok.map(p=>{
+  gBox.replaceChildren(...ok.flatMap((p,i)=>{
    const fig=el("figure","gitem"),btn=el("button","gbtn"),img=el("img");
    btn.type="button";btn.setAttribute("aria-label","View larger: "+p.alt);
    img.src=p.src;img.alt=p.alt;img.loading="lazy";img.decoding="async";
@@ -982,7 +994,8 @@ renderCards();renderDetail();
    btn.addEventListener("click",()=>openLb(p,btn));
    btn.append(img);fig.append(btn);
    if(p.cap)fig.append(el("figcaption",null,p.cap));   // caption only when provided
-   return fig}));
+   const head=galleryHeads[p.group];
+   return head&&(i===0||ok[i-1].group!==p.group)?[galleryHead(head),fig]:[fig]}));
  };
  renderGallery();
 

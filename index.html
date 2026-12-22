@@ -241,8 +241,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
 @media(max-width:1000px){.ggrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.ggrid{grid-template-columns:1fr}}
 .gitem{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
-.gitem .gbtn{all:unset;box-sizing:border-box;display:block;cursor:zoom-in;aspect-ratio:4/3;overflow:hidden;background:var(--accent2)}
-.gitem img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.gitem .gbtn{all:unset;box-sizing:border-box;display:block;cursor:zoom-in;aspect-ratio:3/2;overflow:hidden;background:var(--accent2)}
+.gitem img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .45s ease}
 .gitem figcaption{padding:12px 16px 14px;font-size:.88rem;color:var(--muted);line-height:1.45;border-top:1px solid var(--line)}
 @media(hover:hover){
   .gitem:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(11,110,153,.13);border-color:var(--accent)}
@@ -498,6 +498,11 @@ const patents=[
    Photos appear in the order listed. The grid adjusts automatically.
    ===================================================================== */
 const gallery = [
+  { image: "gallery/DSC_5670.JPG.jpeg", caption: "Interactive Discussion During a MAITRI Lab Session", alt: "Discussion in progress during a MAITRI Lab session" },
+  { image: "gallery/DSC_5693.JPG.jpeg", caption: "MAITRI Lab Team and Participants", alt: "MAITRI Lab team members with participants" },
+  { image: "gallery/DSC_5774.JPG.jpeg", caption: "Hands-on Training and Technical Demonstration", alt: "Participants at a hands-on technical training demonstration" },
+  { image: "gallery/WhatsApp%20Image%202026-12-22%20at%2011.00.42.jpeg", caption: "Community Outreach and Health Screening", alt: "Health screening during a community outreach activity" },
+  { image: "gallery/WhatsApp%20Image%202026-12-22%20at%2011.00.44.jpeg", caption: "Demonstration of Medical Imaging Equipment", alt: "Medical imaging equipment being demonstrated" },
   // { image: "images/gallery/event-1.jpg", caption: "Research workshop at MNIT Jaipur", alt: "MAITRI Lab research workshop" },
   // { image: "images/gallery/event-2.jpg", caption: "", alt: "MAITRI Lab team activity" },
 ];
